@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang! 💚</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section {
+            display: none;
+            padding: 20px;
+            position: relative;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="1" fill="rgba(255,255,255,0.2)"/><circle cx="40" cy="70" r="1.5" fill="rgba(255,255,255,0.15)"/></svg>');
+            animation: sparkle 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(0%) translateY(0%); }
+        }
+
+        .dear-text {
+            font-size: 1.2em;
+            font-weight: 300;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            opacity: 0.9;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .name-text {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            background: linear-gradient(45deg, #fff, #f0f8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .birthday-text {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .love-lines {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .love-lines div {
+            margin: 8px 0;
+            opacity: 0;
+            animation: slideInUp 0.8s ease forwards;
+        }
+
+        .love-lines div:nth-child(1) { animation-delay: 0.2s; }
+        .love-lines div:nth-child(2) { animation-delay: 0.4s; }
+        .love-lines div:nth-child(3) { animation-delay: 0.6s; }
+        .love-lines div:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gift-box {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            margin: 25px auto;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 25px;
+            height: 100%;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            box-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 25px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            box-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+
+        .bow {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 35px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+        }
+
+        .bow::before,
+        .bow::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            border-radius: 50%;
+            box-shadow: 0 3px 10px rgba(255,215,0,0.3);
+        }
+
+        .bow::before {
+            left: -20px;
+        }
+
+        .bow::after {
+            right: -20px;
+        }
+
+        .menu-buttons {
+            padding: 30px 0;
+        }
+
+        .menu-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 25px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .menu-btn:hover::before {
+            left: 100%;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .menu-btn small {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .back-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-bottom: 25px;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .letter-section {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,250,252,0.9) 100%);
+            margin: 25px 0;
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+
+        .letter-section h3 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-align: center;
+            font-weight: 700;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .letter-content {
+            color: #4a5568;
+            font-size: 1.05em;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        .letter-content p {
+            margin-bottom: 18px;
+        }
+
+        .song-item {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,250,252,0.9) 100%);
+            padding: 35px;
+            border-radius: 20px;
+            border-left: 5px solid #667eea;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .song-item::before {
+            content: '♪';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2em;
+            color: rgba(102, 126, 234, 0.2);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .song-item h3 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 700;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .song-item p {
+            color: #718096;
+            margin-bottom: 25px;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        .song-link {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            display: inline-block;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 600;
+            font-size: 1.1em;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .song-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .song-link:hover::before {
+            left: 100%;
+        }
+
+        .song-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 600px) {
+            body {
+                padding: 5px;
+            }
+
+            .container {
+                border-radius: 20px;
+            }
+
+            .header {
+                padding: 30px 15px;
+            }
+
+            .name-text {
+                font-size: 1.6em;
+            }
+
+            .birthday-text {
+                font-size: 1.5em;
+            }
+
+            .love-lines {
+                font-size: 1em;
+            }
+
+            .gift-box {
+                width: 120px;
+                height: 120px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            .letter-section {
+                padding: 25px;
+                margin: 20px 0;
+            }
+
+            .song-item {
+                padding: 25px;
+            }
+
+            .menu-btn {
+                padding: 25px 20px;
+                font-size: 1.1em;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .name-text {
+                font-size: 1.4em;
+            }
+
+            .birthday-text {
+                font-size: 1.3em;
+            }
+
+            .letter-content {
+                font-size: 1em;
+            }
+        }
+
+        /* Enhanced Animations */
+        .fade-in {
+            animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        /* Touch-friendly */
+        @media (hover: none) {
+            .gift-box:active {
+                transform: scale(0.95);
+            }
+
+            .menu-btn:active {
+                transform: translateY(0);
+                opacity: 0.9;
+            }
+
+            .song-link:active {
+                transform: translateY(0);
+                opacity: 0.9;
+            }
+        }
+
+        /* Loading animation */
+        .container {
+            animation: containerSlideIn 1s ease-out;
+        }
+
+        @keyframes containerSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles"></div>
+
+    <div class="container">
+        <!-- Landing Page -->
+        <div id="landing" class="section active">
+            <div class="header">
+                <div class="dear-text">DEAR</div>
+                <div class="name-text">NURUL SHUHAIDA IMRAN</div>
+                <div class="birthday-text">HAPPY BIRTHDAY</div>
+                <div class="love-lines">
+                    <div>MY LOVE 💚</div>
+                    <div>MY EYES 👀</div>
+                    <div>MY SOUL ✨</div>
+                    <div>MY SWEETHEART 💕</div>
+                </div>
+                <p style="font-style: italic; margin-bottom: 25px; font-size: 1.1em;">Ada kejutan spesial yang udah aku siapkan dengan penuh cinta...</p>
+                
+                <div class="gift-box" onclick="openBox()">
+                    <div class="bow"></div>
+                </div>
+                
+                <p style="margin-top: 25px; font-size: 1em; opacity: 0.9;">Klik kotak untuk membuka kejutan! ✨</p>
+            </div>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="menu" class="section">
+            <div class="header">
+                <h2 style="margin-bottom: 15px; font-size: 2em;">Pilih Kejutanmu 🎁</h2>
+                <p style="font-size: 1.1em; opacity: 0.9;">Dua surprise istimewa yang kubuat khusus untukmu</p>
+            </div>
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="showSection('letters')">
+                    💌 Love Letters<br>
+                    <small>Surat cinta dari lubuk hatiku yang paling dalam</small>
+                </button>
+                <button class="menu-btn" onclick="showSection('soundtrack')">
+                    🎵 Our Soundtrack<br>
+                    <small>Playlist spesial yang kubuat khusus untukmu</small>
+                </button>
+            </div>
+        </div>
+
+        <!-- Love Letters Section -->
+        <div id="letters" class="section">
+            <button class="back-btn" onclick="showSection('menu')">← Kembali</button>
+            <h2 style="text-align: center; color: #2d3748; margin-bottom: 25px; font-size: 2em; background: linear-gradient(45deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">💌 Love Letters</h2>
+            <p style="text-align: center; margin-bottom: 35px; color: #718096; font-style: italic; font-size: 1.1em;">Surat-surat cinta yang kutulis dengan segenap hati...</p>
+            
+            <!-- Letter 1: Birthday -->
+            <div class="letter-section fade-in">
+                <h3>Birthday Letter 💚</h3>
+                <div class="letter-content">
+                    <p>Sayang,</p>
+                    <p>Happy birthday untuk orang yang paling berharga dalam hidupku! Hari ini, 22 tahun yang lalu, dunia mendapat hadiah terindah yaitu kamu. Dan beberapa tahun kemudian, aku yang beruntung bisa kenal dan jatuh cinta sama kamu.</p>
+                    <p>Terima kasih sudah jadi pribadi yang selalu bikin hari-hariku lebih berarti. Walaupun jaraknya jauh, tapi kehadiran kamu di hidup aku udah lebih dari cukup buat bikin aku bahagia. Semoga di tahun yang baru ini, kamu selalu sehat, bahagia, dan semua impian kamu bisa tercapai.</p>
+                    <p>Semoga tahun ini juga jadi tahun dimana jarak antara kita makin dekat. I love you more than words can say! 💕</p>
+                    <p style="text-align: right; font-style: italic; margin-top: 25px; font-weight: 600; color: #667eea;">Dengan cinta,<br><strong>Amal nya Ida</strong></p>
+                </div>
+            </div>
+
+            <!-- Letter 2: LDR Journey -->
+            <div class="letter-section fade-in">
+                <h3>Untuk Kita yang LDR ❤️</h3>
+                <div class="letter-content">
+                    <p>Buat Ida tersayang,</p>
+                    <p>Kadang aku mikir, gimana ya rasanya kalau kita tinggal di kota yang sama? Pasti seru banget bisa date weekend, nonton bioskop bareng, atau cuma jalan-jalan ke mall? Museum? Caffe? Or Anything hehehe.</p>
+                    <p>Tapi tau gak? LDR ini ngajarin aku banyak hal. Ngajarin aku buat lebih appreciate setiap detik waktu kita video call. Ngajarin aku kalau cinta itu bukan cuma soal physical presence, tapi juga tentang gimana kita tetep connected walau terpisah jarak.</p>
+                    <p>Setiap kali kangen berat, inget ya sayang "Jarak cuma angka, yang penting hati kita selalu deket." harapanku semoga cinta kita lebih kuat dari jarak manapun.</p>
+                    <p>Thank you udah sabar sama aku yang kadang lebay hehe. Thank you udah selalu ada disaat apapun. Kamu adalah alasan kenapa aku kuat hadapin semua ini. ❤️</p>
+                    <p style="text-align: right; font-style: italic; margin-top: 25px; font-weight: 600; color: #667eea;">Love always,<br><strong>Amal nya Ida</strong></p>
+                </div>
+            </div>
+
+            <!-- Letter 3: Future Dreams -->
+            <div class="letter-section fade-in">
+                <h3>Untuk Masa Depan Kita 🌟</h3>
+                <div class="letter-content">
+                    <p>My dearest, Ida</p>
+                    <p>Kadang kalau lagi gabut, aku suka bayangin gimana nanti kalau kita udah bisa tinggal di tempat yang sama. Bangun tidur langsung lihat wajah kamu yang cantik, bukan cuma di foto saja. Sarapan bareng sambil ngobrol hal-hal random. Atau cuma rebahan di sofa sambil nonton film bareng.</p>
+                    <p>Aku bayangin kita bakal explore tempat-tempat baru bareng, nyoba makanan enak, atau bahkan cuma grocery shopping yang simple tapi bahagia karena dilakuin bersama. Semua hal sederhana yang sekarang cuma bisa kita lakuin lewat video call.</p>
+                    <p>Aku tau masih butuh waktu dan effort buat sampai ke titik itu. Tapi aku optimis, karena kalau ada kamu di ujung perjalanan ini, semua perjuangan akan worth it banget.</p>
+                    <p>Sampai hari itu tiba, aku janji akan terus sayang sama kamu, terus support impian-impian kamu, dan terus jadi partner terbaik yang bisa aku berikan. Karena kamu deserve all the love in this world. 🌟</p>
+                    <p style="text-align: right; font-style: italic; margin-top: 25px; font-weight: 600; color: #667eea;">Forever yours,<br><strong>Amal nya Ida</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Soundtrack Section -->
+        <div id="soundtrack" class="section">
+            <button class="back-btn" onclick="showSection('menu')">← Kembali</button>
+            <h2 style="text-align: center; color: #2d3748; margin-bottom: 25px; font-size: 2em; background: linear-gradient(45deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">🎵 Our Soundtrack</h2>
+            <p style="text-align: center; margin-bottom: 35px; color: #718096; font-style: italic; font-size: 1.1em;">Playlist spesial yang kubuat dengan cinta...</p>
+            
+            <div class="song-item fade-in">
+                <h3>🎵 Our Special Playlist</h3>
+                <p>"Enjoy this Playlist that i Made only for you sayang!!! Semoga sayang ku suka :)"</p>
+                <a href="https://youtube.com/playlist?list=PLeOE1V3aVtyL9QJGVPcZt2WmHfJH-lj5g&si=xQWvRp9SJt0bVVLb" target="_blank" class="song-link">🎧 Denger Playlist Kita Yuk</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.querySelector('.particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function openBox() {
+            const giftBox = document.querySelector('.gift-box');
+            giftBox.style.transform = 'scale(0.9) rotate(180deg)';
+            
+            setTimeout(() => {
+                showSection('menu');
+            }, 300);
+        }
+
+        function showSection(sectionId) {
+            // Hide all sections with fade out
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    section.classList.remove('active');
+                }, 200);
+            });
+            
+            // Show selected section with fade in
+            setTimeout(() => {
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    targetSection.style.opacity = '0';
+                    targetSection.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        targetSection.style.opacity = '1';
+                        targetSection.style.transform = 'translateY(0)';
+                    }, 50);
+                    
+                    // Scroll to top on mobile
+                    if (window.innerWidth <= 600) {
+                        window.scrollTo(0, 0);
+                    }
+                }
+            }, 200);
+        }
+
+        // Enhanced initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            showSection('landing');
+            
+            // Add smooth transitions to all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            });
+        });
+
+        // Prevent double-tap zoom on mobile
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        // Add parallax effect on scroll (for mobile)
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.header');
+            if (parallax) {
+                const speed = scrolled * 0.5;
+                parallax.style.transform = `translateY(${speed}px)`;
+            }
+        });
+
+        // Add interactive hover effects for touch devices
+        document.addEventListener('touchstart', function(e) {
+            const target = e.target;
+            if (target.classList.contains('menu-btn') || target.classList.contains('song-link')) {
+                target.style.transform = 'translateY(-3px)';
+            }
+        });
+
+        document.addEventListener('touchend', function(e) {
+            const target = e.target;
+            if (target.classList.contains('menu-btn') || target.classList.contains('song-link')) {
+                setTimeout(() => {
+                    target.style.transform = '';
+                }, 150);
+            }
+        });
+    </script>
+</body>
+</html>
